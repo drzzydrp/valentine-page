@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Love, Nicole 💖</title>
+<style>
+  /* Blurry floating background */
+  #background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.pinimg.com/originals/5b/bd/3e/5bbd3e3312ba264a0ebcd0c2f2640926.gif') repeat;
+    background-size: 300px 300px;
+    filter: blur(6px);
+    z-index: -2;
+    animation: floatBg 50s linear infinite;
+  }
+
+  /* Soft pink overlay */
+  #overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 182, 193, 0.35);
+    z-index: -1;
+  }
+
+  @keyframes floatBg {
+    0% { background-position: 0 0; }
+    100% { background-position: 1000px 1000px; }
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    font-family: 'Courier New', monospace;
+    color: #ff0066;
+    text-align: center;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  pre {
+    line-height: 1.1;
+    font-size: 28px;
+    font-weight: bold;
+    white-space: pre;
+    color: #ff1a75;
+    text-shadow: 2px 2px 4px #fff;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+  }
+
+  #message {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 20px;
+    text-shadow: 2px 2px 4px #fff;
+  }
+
+  .button-container {
+    margin-top: 20px;
+    position: relative;
+    width: 300px;
+    height: 80px;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #ff6699;
+    color: white;
+    position: absolute;
+    transition: all 0.2s ease;
+  }
+
+  #yesBtn { left: 50px; top: 20px; }
+  #noBtn { left: 180px; top: 20px; }
+
+  img {
+    margin-top: 20px;
+    width: 200px;
+    border-radius: 12px;
+    transition: all 1s ease;
+  }
+
+  /* Floating hearts */
+  .floating-heart {
+    position: fixed;
+    font-size: 20px;
+    color: #ff1a75;
+    pointer-events: none;
+    animation: floatUp 2s ease-out forwards;
+    z-index: 10;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-100px) scale(1.2); opacity: 0.8; }
+    100% { transform: translateY(-250px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div id="background"></div>
+<div id="overlay"></div>
+
+<pre id="heart"></pre>
+<div id="message"></div>
+<div class="button-container" id="buttons" style="display:none;">
+  <button id="yesBtn" onclick="answer('Yes')">Yes 💖</button>
+  <button id="noBtn">No 💔</button>
+</div>
+
+<!-- NEW STICKER GIF -->
+<img id="cuteImg" src="https://i.pinimg.com/originals/be/65/b1/be65b13f431e115477b84407fa575949.gif" style="display:none;" alt="Love Sticker">
+
+<script>
+const heart = [
+  "  **     **  ",
+  " ****   **** ",
+  "****** ******",
+  " *********** ",
+  "  *********  ",
+  "   *******   ",
+  "    *****    ",
+  "     ***     ",
+  "      *      "
+];
+
+const messageText = "Happy Valentine's Day! Will you be my valentine? ❤️";
+
+const heartElement = document.getElementById('heart');
+const messageElement = document.getElementById('message');
+const buttonsElement = document.getElementById('buttons');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const cuteImg = document.getElementById('cuteImg');
+
+let yesScale = 1;
+
+// Animate heart line by line
+let lineIndex = 0;
+function showHeart() {
+  if (lineIndex < heart.length) {
+    heartElement.textContent += heart[lineIndex] + "\n";
+    lineIndex++;
+    setTimeout(showHeart, 250);
+  } else {
+    typeMessage();
+  }
+}
+
+// Type out the question letter by letter
+let charIndex = 0;
+function typeMessage() {
+  if (charIndex < messageText.length) {
+    messageElement.textContent += messageText[charIndex];
+    charIndex++;
+    setTimeout(typeMessage, 80);
+  } else {
+    buttonsElement.style.display = "block";
+    cuteImg.style.display = "block"; // show the new sticker
+  }
+}
+
+// Handle answer with animation & floating hearts
+function answer(response) {
+  buttonsElement.style.display = "none";
+
+  // Heart pop effect
+  heartElement.style.transform = "scale(1.5)";
+  setTimeout(() => heartElement.style.transform = "scale(3)", 200);
+  heartElement.style.opacity = "0";
+
+  // Floating hearts
+  for (let i = 0; i < 20; i++) {
+    createFloatingHeart();
+  }
+
+  // Animate the sticker GIF
+  cuteImg.style.opacity = 0;
+  cuteImg.style.transform = "scale(0.5)";
+  cuteImg.style.transition = "all 1s ease";
+  setTimeout(() => {
+    cuteImg.style.opacity = 1;
+    cuteImg.style.transform = "scale(1)";
+  }, 50);
+
+  // Final message after transition
+  setTimeout(() => {
+    messageElement.textContent = "Yay! 💖 I LOVE YOU! 💕";
+    heartElement.style.display = "none";
+  }, 800);
+}
+
+// Create a floating heart
+function createFloatingHeart() {
+  const h = document.createElement('div');
+  h.classList.add('floating-heart');
+  h.textContent = "💖";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 2000);
+}
+
+// Make No button dodge & increase Yes button size
+buttonsElement.addEventListener('mousemove', (e) => {
+  const rect = noBtn.getBoundingClientRect();
+  const offset = 50;
+
+  if (
+    e.clientX > rect.left - offset &&
+    e.clientX < rect.right + offset &&
+    e.clientY > rect.top - offset &&
+    e.clientY < rect.bottom + offset
+  ) {
+    const container = buttonsElement.getBoundingClientRect();
+    const x = Math.random() * (container.width - noBtn.offsetWidth);
+    const y = Math.random() * (container.height - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    yesScale += 0.05 + Math.random() * 0.05;
+    yesBtn.style.transform = `scale(${yesScale})`;
+  }
+});
+
+// Start animation
+showHeart();
+
+// Continuous floating hearts
+setInterval(() => createFloatingHeart(), 500);
+</script>
+
+</body>
+</html>
+
